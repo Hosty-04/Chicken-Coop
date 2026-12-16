@@ -68,9 +68,6 @@ echo 2B7E151628AED2A6ABF7158809CF4F3C | sed 's/../&,/g; s/,$//'
 
 Pak firmware přeložte, nahrajte do kurníku a kurník vypněte a zapněte.
 
-> Klíč, který je ve zdrojovém kódu v tomhle repozitáři, si přečte kdokoliv. Pro ostré
-> nasazení si vygenerujte vlastní a upravený soubor nezveřejňujte.
-
 ### Souřadnice kurníku
 
 Dvířka se otevírají při východu slunce a zavírají hodinu po západu, aby slepice stihly

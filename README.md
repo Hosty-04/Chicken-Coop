@@ -527,8 +527,7 @@ Protože jméno `kurnik.local` tu nemusí fungovat, počítejte s IP adresou:
 
 Řešením je **Tailscale**. Vytvoří privátní síť jen z vlastních zařízení: každé dostane
 adresu `100.x.y.z`, kterou nikdo jiný nevidí, a provoz mezi nimi je šifrovaný. Do internetu
-se nic neotevírá a není potřeba veřejná IP adresa, takže to funguje i na připojeních, kde
-přesměrování portů vůbec nejde. Pro osobní použití je zdarma.
+se nic neotevírá a není potřeba veřejná IP adresa. Pro osobní použití je zdarma.
 
 #### Na Raspberry Pi
 

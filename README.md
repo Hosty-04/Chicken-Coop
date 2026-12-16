@@ -97,6 +97,8 @@ Firmware je nastavený na dvě snášková hnízda. Jiný počet (1 až 15) pat�
 #define NESTS_COUNT          2U
 ```
 
+Po úpravě firmware znovu přeložte a nahrajte do kurníku.
+
 Stejné číslo pak dostane i server, viz `NEST_COUNT` v kapitole 6. Hnízda se číslují od
 krabičky nejblíž hlavní krabičce: první má adresu 1, druhá 2 a tak dál. Adresu nastavuje
 DIP přepínač SW1 na hnízdové desce, binárně, ON = 1 (páčka směrem k nápisu ON):

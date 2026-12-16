@@ -144,7 +144,9 @@ static int32_t Nest_Round(int32_t grams, int32_t per)
 
 static uint8_t Nest_Empty(int32_t grams)
 {
-  return (uint8_t)((grams < NEST_DRIFT_G) && (grams > -NEST_DRIFT_G));
+  int32_t delta = (nest_count.eggs == 0U) ? (grams - nest_count.stored) : grams;
+
+  return (uint8_t)((delta < NEST_DRIFT_G) && (delta > -NEST_DRIFT_G));
 }
 
 static uint32_t Nest_Check(const uint32_t *words)
@@ -444,7 +446,7 @@ static void Nest_Measured(const Nest_Reading_t *reading)
 
   nest_count = nest_base;
 
-  if (grams > NEST_HEN_G) {
+  if ((grams - nest_count.stored) > NEST_HEN_G) {
     if (nest_count.heavy < UINT8_MAX)
       nest_count.heavy++;
     Nest_SaveCount();

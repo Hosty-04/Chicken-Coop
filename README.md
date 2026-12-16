@@ -388,7 +388,7 @@ docker compose cp ~/kurnik-zaloha.db app:/data/kurnik.db
 docker compose start
 ```
 
-Kopíruje se vždy celý soubor a uloží se pod jménem z cílové cesty: ze `kurnik-zaloha.db` se
+Kopíruje se vždy celý soubor a uloží se pod jménem z cílové cesty: z `kurnik-zaloha.db` se
 uvnitř stane `kurnik.db` a původní databázi přepíše.
 
 Zastavení trvá pár vteřin. Kdyby kurník zrovna v tu chvíli poslal zprávu, přijde se o ni —

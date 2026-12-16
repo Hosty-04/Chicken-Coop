@@ -795,7 +795,7 @@ Pod grafy je karta **Ovládání** se čtyřmi dvojicemi tlačítek:
 | **Zapnout**, **Vypnout** | vypnutá automatika zastaví dvířka podle slunce i každohodinovou kontrolu hnízd; **Otevřít**, **Zavřít**, **Vynulovat** a **Kalibrovat** fungují dál |
 | **Vynulovat**, **Kalibrovat** | nastaví váhu ve vybraných hnízdech, viz **Kalibrace váhy** |
 
-Při východu slunce a hodinu po západu se dvířka ovládají sama; ruční **Otevřít** nebo
+Dvacet minut po východu nebo západu slunce se dvířka ovládají sama; ruční **Otevřít** nebo
 **Zavřít** platí jen do nejbližší takové změny. Při vypnuté automatice se dvířka sama
 nepohnou a zůstanou tam, kam je naposledy poslalo **Otevřít** nebo **Zavřít**, třeba
 otevřená přes noc. Po odblokování nebo zapnutí automatiky dvířka hned dojedou tam, kde mají

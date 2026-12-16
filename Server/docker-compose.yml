@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    container_name: kurnik-app
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - coop-data:/data
+    environment:
+      PORT: 3000
+      TZ: ${TZ:-Europe/Prague}
+      DB_PATH: /data/kurnik.db
+      NEST_COUNT: ${NEST_COUNT:-2}
+      AUTH_USER: ${AUTH_USER:-kurnik}
+      AUTH_PASSWORD: ${AUTH_PASSWORD:?nastav AUTH_PASSWORD v .env}
+      TTN_HOST: ${TTN_HOST:-eu1.cloud.thethings.network}
+      TTN_PORT: ${TTN_PORT:-8883}
+      TTN_APP_ID: ${TTN_APP_ID:?nastav TTN_APP_ID v .env}
+      TTN_TENANT: ${TTN_TENANT:-ttn}
+      TTN_DEVICE_ID: ${TTN_DEVICE_ID:?nastav TTN_DEVICE_ID v .env}
+      TTN_API_KEY: ${TTN_API_KEY:?nastav TTN_API_KEY v .env}
+    restart: unless-stopped
+
+volumes:
+  coop-data:

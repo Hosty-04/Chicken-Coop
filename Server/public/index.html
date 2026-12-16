@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurník</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kurník">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="viz-root">
+
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>Kurník</h1>
+      <span id="device" class="device"></span>
+    </div>
+    <span id="link" class="badge"><span class="dot"></span><span id="link-text">připojuji…</span></span>
+    <div class="topbar-alerts">
+      <a id="db-alert" class="badge is-down is-alert" href="#data" hidden><span class="dot"></span><span id="db-alert-text">Chyba databáze</span></a>
+      <span id="logout-alert" class="badge is-down is-alert" role="alert" hidden><span class="dot"></span>Odhlášení selhalo</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="theme" type="button" class="ghost" aria-label="Přepnout motiv">Motiv</button>
+      <button id="logout" type="button" class="ghost">Odhlásit</button>
+    </div>
+  </header>
+
+  <div class="filterbar" role="group" aria-label="Časový rozsah">
+    <button type="button" data-hours="6" aria-pressed="false">6 h</button>
+    <button type="button" data-hours="24" aria-pressed="true">24 h</button>
+    <button type="button" data-hours="168" aria-pressed="false">7 dní</button>
+    <button type="button" data-hours="720" aria-pressed="false">30 dní</button>
+    <button type="button" data-hours="8760" aria-pressed="false">1 rok</button>
+    <button type="button" data-hours="all" aria-pressed="false">Vše</button>
+  </div>
+
+  <section class="kpi" aria-label="Aktuální stav">
+    <div class="tile">
+      <span class="tile-label">Baterie</span>
+      <span class="tile-value" id="battery-value">–</span>
+      <span class="tile-note" id="battery-note"></span>
+    </div>
+    <div class="tile">
+      <span class="tile-label">Panel</span>
+      <span class="tile-value" id="panel-value">–</span>
+      <span class="tile-note" id="panel-note"></span>
+    </div>
+    <div class="tile">
+      <span class="tile-label">Dvířka</span>
+      <span class="tile-value" id="door-value">–</span>
+      <span class="tile-note" id="door-note"></span>
+    </div>
+    <div class="tile">
+      <span class="tile-label">Poslední zpráva</span>
+      <span class="tile-value" id="seen-value">–</span>
+      <span class="tile-note" id="seen-note"></span>
+    </div>
+    <div class="tile">
+      <span class="tile-label">Automatika</span>
+      <span class="tile-value" id="automation-value">–</span>
+      <span class="tile-note" id="automation-note"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Hnízda</h2>
+        <p class="card-sub" id="nests-sub">zatím žádná kontrola</p>
+      </div>
+    </div>
+    <div class="nests" id="nests"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Snáška</h2>
+        <p class="card-sub" id="eggs-sub">histogram snesených vajec</p>
+      </div>
+      <button id="toggle-eggs-table" type="button" class="ghost">Tabulka</button>
+    </div>
+
+    <div class="plot" id="eggs-plot-wrap">
+      <canvas id="eggs-chart" role="img" aria-label="Graf počtu snesených vajec v čase"></canvas>
+    </div>
+
+    <div class="table-wrap" id="eggs-table-wrap" hidden>
+      <table id="eggs-table">
+        <caption class="sr-only">Počet snesených vajec</caption>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <p class="hint" id="eggs-all-hint" hidden>Režim Vše zobrazuje nanejvýš posledních 5 let.</p>
+
+    <p class="empty" id="eggs-empty" hidden>Zatím žádná data</p>
+
+    <p class="toast" id="eggs-toast" role="status" hidden></p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Napájení</h2>
+        <p class="card-sub" id="chart-sub">baterie a solární panel</p>
+      </div>
+      <button id="toggle-table" type="button" class="ghost">Tabulka</button>
+    </div>
+
+    <div class="legend" id="legend">
+      <span class="legend-item"><span class="legend-swatch is-battery"></span>Baterie</span>
+      <span class="legend-item"><span class="legend-swatch is-panel"></span>Panel</span>
+    </div>
+
+    <div class="plot" id="plot-wrap">
+      <canvas id="chart" role="img" aria-label="Graf napětí baterie a panelu v čase"></canvas>
+    </div>
+
+    <div class="table-wrap" id="table-wrap" hidden>
+      <table id="table">
+        <caption class="sr-only">Naměřené hodnoty napětí</caption>
+        <thead><tr><th scope="col">Čas</th><th scope="col">Baterie</th><th scope="col">Panel</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <p class="hint" id="chart-hint" hidden>U panelu se průměrují jen hodnoty ze dne — noc zůstává na nule.</p>
+
+    <p class="hint" id="chart-all-hint" hidden>Režim Vše zobrazuje nanejvýš posledních 5 let.</p>
+
+    <p class="empty" id="chart-empty" hidden>Zatím žádná data</p>
+
+    <p class="toast" id="chart-toast" role="status" hidden></p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Ovládání</h2></div>
+    <div class="commands">
+      <div class="command-group">
+        <span class="command-label">Dvířka</span>
+        <button type="button" data-command="doorOpen">Otevřít</button>
+        <button type="button" data-command="doorClose">Zavřít</button>
+      </div>
+      <div class="command-group">
+        <span class="command-label">Blokace</span>
+        <button type="button" data-command="unblock">Odblokovat</button>
+        <button type="button" data-command="block" class="danger">Zablokovat</button>
+      </div>
+      <div class="command-group">
+        <span class="command-label">Automatika</span>
+        <button type="button" data-command="systemOn">Zapnout</button>
+        <button type="button" data-command="systemOff" class="danger">Vypnout</button>
+      </div>
+      <div class="command-group">
+        <span class="command-label" id="nest-picks-label">Váha hnízd</span>
+        <button type="button" class="picker-button" id="nest-picker" aria-haspopup="dialog" aria-labelledby="nest-picks-label nest-picker-text"><span id="nest-picker-text">Vyberte hnízda</span></button>
+        <button type="button" data-nest-command="tare" disabled>Vynulovat</button>
+        <button type="button" data-nest-command="calibrate" disabled>Kalibrovat</button>
+      </div>
+    </div>
+    <div class="queue" id="queue">
+      <div class="queue-text">
+        <span class="queue-label">Ve frontě</span>
+        <span class="queue-value" id="queue-value">nic nečeká</span>
+      </div>
+      <button type="button" id="cancel" class="danger">Zrušit</button>
+    </div>
+    <p class="quota" id="quota"></p>
+    <p class="hint">Příkaz čeká ve frontě, dokud se kurník neozve — tedy až 10 minut.</p>
+    <p class="hint">Váhu vynulujte s prázdným hnízdem, kalibrujte se závažím 1 kg uprostřed hnízda a sundejte ho, až se karta Hnízda obnoví.</p>
+    <p class="toast" id="toast" role="status" hidden></p>
+  </section>
+
+  <section class="card" id="data">
+    <div class="card-head"><h2>Data</h2></div>
+    <div class="queue">
+      <div class="queue-text">
+        <span class="queue-label">Uložená měření</span>
+        <span class="queue-value" id="data-count">–</span>
+        <span class="queue-label" id="data-split"></span>
+      </div>
+      <button type="button" id="wipe" class="danger">Smazat</button>
+    </div>
+    <p class="hint">Smazání se nedá vrátit. Měření, která dorazí potom, se ukládají dál.</p>
+    <p class="toast" id="data-toast" role="status" hidden></p>
+  </section>
+
+</div>
+
+<dialog id="nest-dialog" aria-labelledby="nest-dialog-title">
+  <form id="nest-form">
+    <h2 id="nest-dialog-title">Vyberte hnízda</h2>
+    <div class="picker-menu" id="nest-picks" role="group" aria-labelledby="nest-dialog-title"></div>
+    <div class="dialog-actions">
+      <button type="button" id="nest-cancel">Zrušit</button>
+      <button type="submit" class="primary">Potvrdit</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="wipe-dialog" aria-labelledby="wipe-dialog-title">
+  <form id="wipe-form">
+    <h2 id="wipe-dialog-title">Opravdu smazat historii?</h2>
+    <p class="hint">Přijdete o všechna uložená měření. Vytvořte si nejdřív zálohu!</p>
+    <label class="field">
+      <span>Pro potvrzení zadejte heslo</span>
+      <input id="wipe-password" type="password" autocomplete="current-password" required autofocus>
+    </label>
+    <p class="toast is-error" id="wipe-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" id="wipe-cancel">Zrušit</button>
+      <button type="submit" id="wipe-confirm" class="danger">Smazat</button>
+    </div>
+  </form>
+</dialog>
+<script src="/vendor/chart.umd.js"></script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

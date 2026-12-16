@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Flash Master (Release)",
+      "type": "shell",
+      "command": "/home/mara/.local/share/stm32cube/bundles/programmer/2.23.0/bin/STM32_Programmer_CLI",
+      "args": [
+        "-c", "port=SWD", "sn=37FF71064E573436C5901E43",
+        "mode=UR", "reset=HWrst",
+        "-w", "${workspaceFolder}/build/Release/Master.elf",
+        "-v", "-rst"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

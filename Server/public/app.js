@@ -55,6 +55,7 @@ const BUCKET_NAMES = {
 const TOAST_MS = 5000;
 const OFFLINE_MS = 5000;
 const STATUS_POLL_MS = 60 * 1000;
+const SILENT_MS = 25 * MINUTE_MS;
 const RETRY_MS = 1000;
 const RETRY_MAX_MS = 30 * 1000;
 const POINT_RADIUS = 4;
@@ -732,11 +733,19 @@ function renderLatest(uplink) {
   const { reading, radio, receivedAt } = uplink;
   const door = DOOR_LABELS[reading.door];
   const ago = formatAgo(receivedAt);
-  setTile('battery', formatVolts(toVolts(reading.batteryMv)), ...batteryNote(reading));
-  setTile('panel', formatVolts(toVolts(reading.panelMv)), ...panelNote(reading));
-  setTile('door', door.text, door.note, door.tone);
+  const silent = Date.now() - Date.parse(receivedAt) >= SILENT_MS;
+  const stale = (note) => (silent && !note[0] ? ['poslední známá hodnota'] : note);
+  setTile('battery', formatVolts(toVolts(reading.batteryMv)), ...stale(batteryNote(reading)));
+  setTile('panel', formatVolts(toVolts(reading.panelMv)), ...stale(panelNote(reading)));
+  setTile('door', door.text, ...stale([door.note, door.tone]));
+  for (const id of ['battery', 'panel', 'door']) el(`${id}-value`).closest('.tile').classList.toggle('is-stale', silent);
   setTile('seen', formatTime(receivedAt, sameDay(receivedAt, Date.now()) ? 'time' : 'datetime'),
-    radio.rssi == null ? ago : `${ago} (${radio.rssi}\u00a0dBm)`);
+    silent ? `⚠ kurník se neozývá (${ago})` : radio.rssi == null ? ago : `${ago} (${radio.rssi}\u00a0dBm)`,
+    silent ? 'is-warning' : '');
+  el('seen-value').closest('.tile').classList.toggle('is-silent', silent);
+  el('queue-hint').textContent = silent
+    ? 'Kurník se neozývá — příkaz počká ve frontě nejdéle 25 minut, pak vyprší a neprovede se.'
+    : 'Příkaz čeká ve frontě, dokud se kurník neozve — tedy až 10 minut.';
 }
 
 function renderAutomation(automation) {

@@ -288,6 +288,14 @@ button.primary:hover:not(:disabled) {
   color: var(--warning);
 }
 
+.tile.is-stale .tile-value {
+  opacity: 0.45;
+}
+
+.tile.is-silent {
+  border-color: var(--warning);
+}
+
 .tile-note.is-critical {
   color: var(--critical);
 }

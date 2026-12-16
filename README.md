@@ -655,6 +655,9 @@ poznámka. I patnáct hnízd se tak vejde zhruba na jednu obrazovku.
 
 Hnízda jsou napájená jedno od druhého, takže když se neozve první, neozvou se ani ta za ním.
 
+Po výměně podestýlky je potřeba hnízdo vynulovat, jinak by kurník změnu hmotnosti počítal
+jako vejce. Kalibrace zůstává platná, viz **Kalibrace váhy**.
+
 Při kriticky vybité baterii a při vypnuté automatice kurník hnízda každou hodinu
 nekontroluje. Karta pak ukazuje poslední kontrolu i s jejím datem; při vypnuté automatice
 ji obnoví jen vynulování nebo kalibrace.
@@ -825,7 +828,7 @@ je provede v pevném pořadí — blokace, automatika, dvířka, váhy. **Odblok
 tak nejdřív odblokuje, pak otevře, a **Zapnout** a **Otevřít** nejdřív zapne automatiku a pak
 otevře, takže dvířka zůstanou otevřená do nejbližší změny podle slunce. Do jedné zprávy se
 vejde i **Vynulovat** pro některá hnízda a **Kalibrovat** pro jiná, každé hnízdo má ve zprávě
-vlastní místo. Sloučený příkaz platí 30 minut od posledního přidání.
+vlastní místo. Sloučený příkaz platí 25 minut od posledního přidání.
 
 Tlačítko **Zrušit** smaže celou frontu najednou — pokud se to stihne dřív, než se kurník
 ozve, neprovede se nic. Jednotlivý příkaz zrušit nejde; ty, které mají zůstat, je potřeba
@@ -844,7 +847,7 @@ pro stejné hnízdo, platí ten novější: nepotvrzený se znovu neposílá a s
 třeba po odpojení baterie, server příkaz už znovu neposílá a stránka ohlásí **Kurník se
 restartoval dřív, než příkaz potvrdil**. Zkontrolujte stav a příkaz případně zadejte znovu.
 
-Když se příkaz do kurníku nedostane do **30 minut**, třeba protože nejde brána, internet
+Když se příkaz do kurníku nedostane do **25 minut**, třeba protože nejde brána, internet
 nebo kurník, z fronty sám zmizí a stránka ohlásí **Příkaz vypršel a neprovede se**. Stáří
 příkazu hlídá i kurník, takže starší příkaz neprovede, ani kdyby ho síť doručila později.
 Dvířka se tak neotevřou v noci podle příkazu zadaného odpoledne. Když síť zprávu do kurníku

@@ -344,7 +344,7 @@ mít zálohu.
 
 ### Běžný provoz
 
-Všechny příkazy se spouštějí ze složky `ChickenCoop/Server`.
+Všechny příkazy se spouštějí ze složky `Chicken-Coop/Server`.
 
 | Co | Příkaz |
 |---|---|
@@ -360,7 +360,7 @@ Všechny příkazy se spouštějí ze složky `ChickenCoop/Server`.
 ### Aktualizace
 
 ```bash
-cd ~/ChickenCoop
+cd ~/Chicken-Coop
 git pull
 cd Server
 docker compose up -d --build

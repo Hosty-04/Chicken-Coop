@@ -869,7 +869,7 @@ ve frontě.
 |---|---|
 | příkaz do prázdné fronty | jedno |
 | příkaz, který se přidá k čekající zprávě, třeba **Otevřít** k čekajícímu **Odblokovat**, **Vynulovat** pro další hnízda k čekajícímu **Vynulovat** nebo **Vynulovat** k čekajícímu **Kalibrovat** pro jiná hnízda | žádné další |
-| zpráva, kterou kurník nepotvrdil a posílá se znovu | jedno za každé opakování |
+| zpráva, kterou kurník nepotvrdil a posílá se znovu | jedno za každé opakování (max 2-3) |
 | příkaz, který stránka odmítne (**Nezařazeno**) | žádné |
 
 Zpráva se započítá hned, jak se zařadí do fronty. Dokud čeká, místo se zase uvolní, když

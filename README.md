@@ -278,8 +278,8 @@ Po uložení se klíč začínající `NNSXS.` **zobrazí jen jednou** — zkop�
 ### Nastavení
 
 ```bash
-git clone https://github.com/Hosty-04/ChickenCoop.git
-cd ChickenCoop/Server
+git clone https://github.com/Hosty-04/Chicken-Coop.git
+cd Chicken-Coop/Server
 cp .env.example .env
 nano .env
 ```
